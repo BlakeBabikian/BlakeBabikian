@@ -1,0 +1,11 @@
+services:
+  website:
+    image: nginx:alpine
+    container_name: blakebabikian-site
+    restart: unless-stopped
+    ports:
+      - "8088:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    mem_limit: 64m

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photos · Blake Babikian</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="name" href="/">Blake Babikian</a>
+    <ul>
+      <li class="hide-sm"><a href="/#field">Field work</a></li>
+      <li><a href="/#projects">Projects</a></li>
+      <li><a href="photos.html" aria-current="page">Photos</a></li>
+      <li><a href="files/Blake_Babikian_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="hero" style="padding-bottom:32px">
+    <div class="wrap">
+      <p class="tag">Photos</p>
+      <h1>Travel, skiing, and life in general</h1>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="gallery" id="gallery">
+      <button><img src="img/photos/photo1.jpg" alt="Tropical coastline with rock islands" width="1600" height="1200" loading="lazy"></button>
+      <button><img src="img/photos/photo4.jpg" alt="Sun over a snowy ski trail" width="1200" height="1600" loading="lazy"></button>
+      <button><img src="img/photos/photo2.jpg" alt="Cliffs over the ocean" width="1600" height="1200" loading="lazy"></button>
+      <button><img src="img/photos/photo10.jpg" alt="Rice terraces in Bali, Indonesia" width="2000" height="958" loading="lazy"></button>
+      <button><img src="img/photos/photo5.jpg" alt="Sunset over a lake" width="1200" height="1600" loading="lazy"></button>
+      <button><img src="img/photos/photo3.jpg" alt="Sunset over a resort pool" width="1600" height="1200" loading="lazy"></button>
+      <button><img src="img/photos/photo7.jpg" alt="Ski slope under clouds" width="1600" height="1200" loading="lazy"></button>
+      <button><img src="img/photos/photo6.jpg" alt="Lighthouse on a rocky point" width="1200" height="1600" loading="lazy"></button>
+      <button><img src="img/photos/photo8.jpg" alt="Hammocks at a lakeside campsite" width="1600" height="1200" loading="lazy"></button>
+      <button><img src="img/photos/photo9.jpg" alt="Barrels stacked in a rickhouse" width="1600" height="1200" loading="lazy"></button>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Blake Babikian · Somerville, MA</div>
+</footer>
+
+<script>
+  const box = document.getElementById('lightbox');
+  const big = document.getElementById('lightbox-img');
+  document.getElementById('gallery').addEventListener('click', e => {
+    const img = e.target.closest('button')?.querySelector('img');
+    if (!img) return;
+    big.src = img.src; big.alt = img.alt;
+    box.classList.add('open');
+  });
+  box.addEventListener('click', () => box.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('open'); });
+</script>
+</body>
+</html>
