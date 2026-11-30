@@ -137,3 +137,20 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top:
   .nav ul { gap: 14px; font-size: 14px; }
   .nav ul .hide-sm { display: none; }
 }
+
+/* Featured project + home server */
+.card.feature {
+  display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: start; margin-bottom: 20px;
+}
+.demo { width: 220px; height: auto; border-radius: 22px; border: 6px solid var(--ink); background: var(--ink); }
+.card.feature .checklist { margin-bottom: 18px; font-size: 16px; }
+.intro { max-width: 68ch; margin: 0 0 24px; }
+.services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.svc { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+.svc h4 { margin: 0 0 6px; font-size: 15px; }
+.svc p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
+@media (max-width: 860px) { .services { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) {
+  .card.feature { grid-template-columns: 1fr; }
+  .demo { width: 220px; margin: 0 auto; }
+}

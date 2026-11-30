@@ -19,6 +19,7 @@
     <ul>
       <li class="hide-sm"><a href="#field">Field work</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li class="hide-sm"><a href="#homelab">Home server</a></li>
       <li><a href="photos.html">Photos</a></li>
       <li><a href="files/Blake_Babikian_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
     </ul>
@@ -57,7 +58,6 @@
             <li>Wired control panels with safety relay logic, end switches, and safety interlocks; set up VFDs</li>
             <li>Build cable harnesses and crimp terminations for panels and field devices</li>
             <li>Led a Tufts University controls install with two apprentices, from survey to as-builts and point-by-point checkout</li>
-            <li>Planned a phased 2000A service upgrade at an occupied 10-tenant building</li>
           </ul>
           <div class="chips">
             <span class="chip">4-20mA</span><span class="chip">0-10V</span><span class="chip">dry contact</span>
@@ -69,22 +69,28 @@
     </div>
   </section>
 
-  <section id="about" class="about">
-    <div class="wrap">
-      <div class="section-head"><span class="num">02</span><h2>About</h2></div>
-      <p>I'm Blake Babikian — an electrical and controls professional in commercial construction, and a full-stack software developer building for iOS and web.</p>
-      <p>At New Age Electrical Services, I estimate and manage commercial electrical projects from bid to close-out — tenant fit-outs, service upgrades, fire alarm, and distribution work for retail, life sciences, and institutional clients. I also work hands-on as a controls electrician on HVAC and building automation systems, partnering with firms on BAS installations and commissioning.</p>
-      <p>On the software side, I built The Oak Company, an iOS app in SwiftUI with a Python/Flask backend. I design, build, and deploy the full stack — from the API and database layer to the frontend UI — and manage my own production infrastructure. I've also co-founded and built products from scratch using Node.js, React, and Swift.</p>
-      <p>Outside of work, I'm a skier who spends most weekends in the winter chasing snow at Loon, Sunday River, and wherever else in northern New England has the best conditions. In the summer, I'm usually outside — hiking, grilling, or just finding an excuse to be near water or in the woods. I follow the Bruins and Patriots religiously, watch way too many movies — mostly slow-burn period pieces and heavy documentaries — and spend a probably unhealthy amount of time tracking geopolitics and military affairs. I'm always reading, always building something, and always looking for the next thing to get obsessed with.</p>
-      <p class="edu">B.S. Computer Information Systems, Bentley University, 2024 · OSHA 10</p>
-    </div>
-  </section>
-
   <section id="projects">
     <div class="wrap">
-      <div class="section-head"><span class="num">03</span><h2>Projects</h2></div>
-      <div class="projects">
+      <div class="section-head"><span class="num">02</span><h2>Projects</h2></div>
 
+      <article class="card feature">
+        <video class="demo" src="img/pickem-demo.mp4" poster="img/pickem-poster.jpg" width="480" height="1040" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the 4th &amp; 1 pick'em app"></video>
+        <div>
+          <div class="top">
+            <div class="glyph">4&amp;1</div>
+            <div><h3>4th &amp; 1, an NFL pick'em app</h3><span class="status">web app · live, used every week</span></div>
+          </div>
+          <p>My roommates and I tracked weekly picks against the spread on a paper spreadsheet, so I built us an app. Everyone makes their picks on their phone, games lock at kickoff, and it grades each week automatically from live scores.</p>
+          <ul class="checklist">
+            <li>Pulls matchups, spreads, and live scores from ESPN's public scoreboard data, so there's no paid odds API</li>
+            <li>Leaderboard, week-by-week pick grids, and every team's record and results</li>
+            <li>Installs on a phone like a native app (PWA) and runs in Docker on my home server</li>
+          </ul>
+          <div class="chips"><span class="chip">Node/Express</span><span class="chip">SQLite</span><span class="chip">vanilla JS PWA</span><span class="chip">Docker</span><span class="chip">Cloudflare Tunnel</span></div>
+        </div>
+      </article>
+
+      <div class="projects">
         <article class="card">
           <div class="top">
             <img class="logo" src="img/oaklogo.png" alt="" width="48" height="48">
@@ -93,16 +99,6 @@
           <p>A product discovery and review app with forums, achievements, and a dispensary map. I built and ran the whole thing: SwiftUI app, Python/Flask REST API, and MySQL, on an Ubuntu cloud server behind Nginx with SSL. A data pipeline pulled and cleaned 24,000+ products and 87,000+ reviews from several sources.</p>
           <div class="chips"><span class="chip">SwiftUI</span><span class="chip">Flask</span><span class="chip">MySQL</span><span class="chip">Nginx</span></div>
         </article>
-
-        <article class="card">
-          <div class="top">
-            <div class="glyph">NFL</div>
-            <div><h3>NFL Pick'em</h3><span class="status">web app · in use every week</span></div>
-          </div>
-          <p>My roommates and I tracked weekly picks against the spread on a paper spreadsheet, so I built us an app. It pulls matchups, spreads, and live scores from ESPN's public scoreboard data and installs on a phone like a native app.</p>
-          <div class="chips"><span class="chip">Node/Express</span><span class="chip">SQLite</span><span class="chip">PWA</span><span class="chip">Docker</span></div>
-        </article>
-
         <article class="card">
           <div class="top">
             <img class="logo" src="img/bookuplogo.png" alt="" width="48" height="48">
@@ -112,23 +108,42 @@
           <div class="chips"><span class="chip">React</span><span class="chip">Swift</span><span class="chip">Stripe</span></div>
           <p class="more"><a href="https://apps.apple.com/us/app/book-up/id6744000565" target="_blank" rel="noopener">View on the App Store</a></p>
         </article>
-
-        <article class="card">
-          <div class="top">
-            <div class="glyph">NAS</div>
-            <div><h3>Home lab</h3><span class="status">always changing</span></div>
-          </div>
-          <p>A Synology NAS running Plex, MySQL and MariaDB for my apps, and a handful of Docker containers, including this website and the Pick'em app. Services are published through Cloudflare Tunnel, and I reach the rest over Tailscale.</p>
-          <div class="chips"><span class="chip">Docker</span><span class="chip">Cloudflare Tunnel</span><span class="chip">Tailscale</span><span class="chip">Linux</span></div>
-        </article>
-
       </div>
+    </div>
+  </section>
+
+  <section id="homelab">
+    <div class="wrap">
+      <div class="section-head"><span class="num">03</span><h2>Home server</h2></div>
+      <p class="intro">Most of what I build runs on a Synology NAS in my apartment, backed by a UPS. Apps run as Docker containers and get published through Cloudflare Tunnel instead of open router ports. The private ones sit behind Cloudflare Access login. I manage it all remotely over Tailscale.</p>
+      <div class="services">
+        <div class="svc"><h4>This website</h4><p>Static site served by nginx in a container.</p></div>
+        <div class="svc"><h4>4th &amp; 1 pick'em</h4><p>Node app and SQLite database for the weekly picks.</p></div>
+        <div class="svc"><h4>Audiobook server</h4><p>Streams my library to my phone and CarPlay.</p></div>
+        <div class="svc"><h4>Photo sharing</h4><p>Self-hosted galleries for sharing event photos with friends.</p></div>
+        <div class="svc"><h4>Dashboard</h4><p>Glance page with markets, headlines, and Boston game schedules, set as my phone's new tab.</p></div>
+        <div class="svc"><h4>Plex</h4><p>Media server for my own library.</p></div>
+        <div class="svc"><h4>Databases</h4><p>MySQL and MariaDB that served as backends for Book Up and Oak.</p></div>
+        <div class="svc"><h4>Storage and backups</h4><p>File storage for everything else.</p></div>
+      </div>
+      <div class="chips" style="margin-top:20px"><span class="chip">Synology DS423</span><span class="chip">Docker / Container Manager</span><span class="chip">Cloudflare Tunnel + Access</span><span class="chip">Tailscale</span><span class="chip">nginx</span><span class="chip">Linux</span></div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="section-head"><span class="num">04</span><h2>About</h2></div>
+      <p>I'm Blake Babikian — an electrical and controls professional in commercial construction, and a full-stack software developer building for iOS and web.</p>
+      <p>At New Age Electrical Services, I estimate and manage commercial electrical projects from bid to close-out — tenant fit-outs, service upgrades, fire alarm, and distribution work for retail, life sciences, and institutional clients. I also work hands-on as a controls electrician on HVAC and building automation systems, partnering with firms on BAS installations and commissioning.</p>
+      <p>On the software side, I built The Oak Company, an iOS app in SwiftUI with a Python/Flask backend. I design, build, and deploy the full stack — from the API and database layer to the frontend UI — and manage my own production infrastructure. I've also co-founded and built products from scratch using Node.js, React, and Swift.</p>
+      <p>Outside of work, I'm a skier who spends most weekends in the winter chasing snow at Loon, Sunday River, and wherever else in northern New England has the best conditions. In the summer, I'm usually outside — hiking, grilling, or just finding an excuse to be near water or in the woods. I follow the Bruins and Patriots religiously, watch way too many movies — mostly slow-burn period pieces and heavy documentaries — and spend a probably unhealthy amount of time tracking geopolitics and military affairs. I'm always reading, always building something, and always looking for the next thing to get obsessed with.</p>
+      <p class="edu">B.S. Computer Information Systems, Bentley University, 2024</p>
     </div>
   </section>
 
   <section id="photos">
     <div class="wrap">
-      <div class="section-head"><span class="num">04</span><h2>Photos</h2></div>
+      <div class="section-head"><span class="num">05</span><h2>Photos</h2></div>
       <div class="teaser">
         <img src="img/photos/photo2.jpg" alt="Cliffs over the ocean" loading="lazy">
         <img src="img/photos/photo7.jpg" alt="Ski slope under clouds" loading="lazy">
@@ -141,7 +156,7 @@
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <div class="section-head"><span class="num">05</span><h2>Contact</h2></div>
+      <div class="section-head"><span class="num">06</span><h2>Contact</h2></div>
       <p>Always happy to connect — whether it's about work, a project idea, or just talking Bruins, skiing, or what to watch next.</p>
       <div class="links">
         <a class="btn primary" href="mailto:BlakeBabikian@gmail.com">BlakeBabikian@gmail.com</a>
